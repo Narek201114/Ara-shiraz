@@ -1,0 +1,372 @@
+```html
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ալյաս․ Արա Շիրազ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Armenian-friendly Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Armenian', 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Clean screen toggling */
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+
+        /* Card pop animation */
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.94) translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .animate-card-in {
+            animation: cardPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Urgent timer pulse for <= 10s */
+        @keyframes pulseUrgent {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .animate-urgent {
+            animation: pulseUrgent 0.8s ease-in-out infinite;
+        }
+
+        /* Tactile button press */
+        .btn-press {
+            transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-press:active {
+            transform: scale(0.97);
+        }
+
+        .no-select {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Subtle scrollbar for word lists */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6 text-slate-800">
+
+    <main class="w-full max-w-2xl mx-auto">
+
+        <!-- ==================== SCREEN 1: START SCREEN ==================== -->
+        <section id="screen-start" class="screen active bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-10">
+            <div class="text-center mb-7">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white text-3xl shadow-lg mb-4">
+                    🗿
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+                    Ալյաս․ Արա Շիրազ
+                </h1>
+                <p class="text-slate-500 text-sm sm:text-base font-medium">
+                    Թիմային բառախաղ՝ նվիրված հայ մեծ քանդակագործին
+                </p>
+            </div>
+
+            <!-- Rules -->
+            <div class="bg-slate-50 rounded-2xl p-5 mb-6 border border-slate-200/70">
+                <h2 class="font-bold text-slate-800 mb-3 flex items-center gap-2 text-base">
+                    <span>📜</span> Խաղի կանոնները (4 ռաունդ × 01:30)
+                </h2>
+                <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-blue-600 font-bold">•</span>
+                        <span>Յուրաքանչյուր թիմ բաժանվում է 2 մասի՝ <strong>Ենթախումբ Ա</strong> և <strong>Ենթախումբ Բ</strong>, որպեսզի բոլորը լինեն թե՛ բացատրողի, թե՛ գուշակողի դերում։</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-blue-600 font-bold">•</span>
+                        <span>Խաղը բաղկացած է <strong>4 ռաունդից</strong> (յուրաքանչյուրը՝ <strong>01:30</strong>)․ առաջին կեսում՝ 8 քարտ, երկրորդում՝ 7 քարտ (ընդհանուր՝ 15 քարտ թիմին)։</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-blue-600 font-bold">•</span>
+                        <span>Չի կարելի օգտագործել նույնարմատ բառեր կամ ուղիղ թարգմանություն։</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-blue-600 font-bold">•</span>
+                        <span class="flex flex-wrap items-center gap-1.5">
+                            Միավորները՝
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">🟢 Հեշտ • +1</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">🟡 Միջին • +2</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">🔴 Բարդ • +3</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Editable Team Names -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+                <div class="bg-blue-50/80 border-2 border-blue-200 rounded-2xl p-4 focus-within:border-blue-500 transition-colors">
+                    <label for="input-team1" class="block text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-1.5">
+                        🔵 1-ին թիմի անունը
+                    </label>
+                    <input
+                        id="input-team1"
+                        type="text"
+                        value="1-ին թիմ"
+                        maxlength="24"
+                        class="w-full bg-white rounded-xl px-3.5 py-2.5 font-bold text-slate-800 border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        placeholder="1-ին թիմ"
+                    >
+                </div>
+
+                <div class="bg-orange-50/80 border-2 border-orange-200 rounded-2xl p-4 focus-within:border-orange-500 transition-colors">
+                    <label for="input-team2" class="block text-xs font-extrabold uppercase tracking-wider text-orange-700 mb-1.5">
+                        🟠 2-րդ թիմի անունը
+                    </label>
+                    <input
+                        id="input-team2"
+                        type="text"
+                        value="2-րդ թիմ"
+                        maxlength="24"
+                        class="w-full bg-white rounded-xl px-3.5 py-2.5 font-bold text-slate-800 border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-400"
+                        placeholder="2-րդ թիմ"
+                    >
+                </div>
+            </div>
+
+            <!-- Start Button -->
+            <button
+                id="btn-start-game"
+                type="button"
+                class="btn-press w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-lg shadow-lg shadow-blue-500/30 cursor-pointer"
+            >
+                Սկսել խաղը 🚀
+            </button>
+        </section>
+
+        <!-- ==================== SCREEN 2: READY / TRANSITION SCREEN ==================== -->
+        <section id="screen-ready" class="screen bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-10 text-center">
+            <div id="ready-round-pill" class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700 mb-3">
+                Ռաունդ 1 / 4
+            </div>
+            <h2 id="ready-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+                Պատրաստվե՛ք հերթափոխին
+            </h2>
+            <p class="text-slate-500 text-sm sm:text-base mb-5">
+                Ժամանակը՝ <strong>01:30</strong> (90 վայրկյան)
+            </p>
+
+            <!-- Active Team & Roles Box -->
+            <div id="ready-role-box" class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5 mb-6 text-left max-w-md mx-auto space-y-3">
+                <div class="flex items-center justify-between border-b border-blue-200/80 pb-2.5">
+                    <span id="ready-team-badge" class="inline-flex items-center gap-2 font-extrabold text-blue-800 text-base">
+                        <span id="ready-team-dot" class="w-3 h-3 rounded-full bg-blue-600"></span>
+                        <span id="ready-team-name">1-ին թիմ</span>
+                    </span>
+                    <span id="ready-card-count" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-blue-700 shadow-sm">
+                        8 քարտ
+                    </span>
+                </div>
+                <div class="flex items-center gap-3 text-sm sm:text-base font-bold text-slate-800">
+                    <span class="text-xl">🗣️</span>
+                    <span>Բացատրում է՝ <span id="ready-explainer" class="text-blue-700">Ենթախումբ Ա</span></span>
+                </div>
+                <div class="flex items-center gap-3 text-sm sm:text-base font-bold text-slate-800">
+                    <span class="text-xl">🤔</span>
+                    <span>Գուշակում է՝ <span id="ready-guesser" class="text-blue-700">Ենթախումբ Բ</span></span>
+                </div>
+            </div>
+
+            <!-- Previous Round Summary (Shown after Round 1, 2, 3) -->
+            <div id="ready-prev-summary" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6 text-left max-w-md mx-auto">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="prev-round-label" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        Նախորդ ռաունդի արդյունք
+                    </span>
+                    <span id="prev-round-points" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                        +0 միավոր
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-center mt-2">
+                    <div class="bg-white rounded-xl p-2 border border-blue-200">
+                        <div id="prev-total-name1" class="text-xs font-bold text-blue-700 truncate">1-ին թիմ</div>
+                        <div id="prev-total-score1" class="text-lg font-extrabold text-slate-900">0</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-2 border border-orange-200">
+                        <div id="prev-total-name2" class="text-xs font-bold text-orange-700 truncate">2-րդ թիմ</div>
+                        <div id="prev-total-score2" class="text-lg font-extrabold text-slate-900">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <button
+                id="btn-start-round"
+                type="button"
+                class="btn-press w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-lg shadow-lg shadow-blue-500/30 cursor-pointer"
+            >
+                Սկսել ռաունդը ▶️
+            </button>
+        </section>
+
+        <!-- ==================== SCREEN 3: GAME SCREEN ==================== -->
+        <section id="screen-game" class="screen no-select">
+            <!-- Top Bar -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-4 sm:p-5 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-col items-start gap-1">
+                        <div id="game-team-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full font-bold text-xs sm:text-sm bg-blue-100 text-blue-800">
+                            <span id="game-team-dot" class="w-2 h-2 rounded-full bg-blue-600"></span>
+                            <span id="game-team-name">1-ին թիմ</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 pl-1">
+                            <span id="game-round-text" class="text-[11px] font-bold text-slate-500">Ռաունդ 1 / 4</span>
+                            <span id="game-role-badge" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-100 text-slate-700">Ա → Բ</span>
+                        </div>
+                    </div>
+
+                    <!-- Countdown Timer -->
+                    <div id="game-timer" class="font-extrabold text-2xl sm:text-3xl tabular-nums text-slate-900 bg-slate-100 px-3.5 py-1 rounded-xl">
+                        01:30
+                    </div>
+
+                    <!-- Total Team Score -->
+                    <div class="text-right">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Միավոր</div>
+                        <div id="game-team-score" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">0</div>
+                    </div>
+                </div>
+
+                <!-- Timer Progress Bar -->
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="game-timer-bar" class="h-full rounded-full bg-blue-600 transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+                </div>
+
+                <!-- Remaining cards indicator -->
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mt-2.5 px-1">
+                    <span id="game-cards-left">Մնացել է 8 քարտ</span>
+                    <span id="game-pause-flag" class="hidden text-amber-600 font-bold">⏸ Դադարեցված է</span>
+                </div>
+            </div>
+
+            <!-- Flashcard -->
+            <div class="relative mb-4">
+                <div id="game-card" class="bg-white rounded-3xl shadow-xl border-2 border-blue-200 min-h-[260px] sm:min-h-[300px] flex flex-col items-center justify-center p-6 sm:p-10 text-center">
+                    <div id="card-difficulty" class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold mb-6 bg-emerald-100 text-emerald-800">
+                        🟢 Հեշտ • +1
+                    </div>
+                    <h2 id="card-word" class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight break-words max-w-full">
+                        Քանդակագործ
+                    </h2>
+
+                    <!-- Pause Overlay -->
+                    <div id="pause-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm rounded-3xl flex flex-col items-center justify-center z-10">
+                        <div class="text-5xl mb-3">⏸️</div>
+                        <p class="text-xl font-bold text-slate-800 mb-4">Խաղը դադարեցված է</p>
+                        <button
+                            id="btn-resume-overlay"
+                            type="button"
+                            class="btn-press px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md cursor-pointer"
+                        >
+                            Շարունակել ▶️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button
+                    id="btn-skip"
+                    type="button"
+                    class="btn-press py-4 px-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-base sm:text-lg shadow-sm cursor-pointer order-2 sm:order-1"
+                >
+                    Բաց թողնել ⏭️
+                </button>
+                <button
+                    id="btn-pause"
+                    type="button"
+                    class="btn-press py-4 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-base sm:text-lg shadow-sm cursor-pointer order-3 sm:order-2"
+                >
+                    Դադար ⏸️
+                </button>
+                <button
+                    id="btn-correct"
+                    type="button"
+                    class="btn-press py-4 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-emerald-500/30 cursor-pointer order-1 sm:order-3"
+                >
+                    Գուշակեցի (+1) ✅
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 4: FINAL RESULTS SCREEN ==================== -->
+        <section id="screen-results" class="screen bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <div id="results-emoji" class="text-5xl mb-2">🏆</div>
+                <h2 id="results-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Հաղթող
+                </h2>
+                <p id="results-subtitle" class="text-slate-500 text-sm sm:text-base mt-1">
+                    Շնորհավորում ենք հիանալի խաղի համար
+                </p>
+            </div>
+
+            <!-- Score Summary Cards -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
+                <div id="results-box-1" class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 text-center transition-transform">
+                    <div id="results-name-1" class="font-bold text-blue-800 text-sm sm:text-base truncate mb-1">1-ին թիմ</div>
+                    <div id="results-score-1" class="text-4xl font-extrabold text-blue-700">0</div>
+                    <div id="results-count-1" class="text-xs font-semibold text-blue-600 mt-1">0 / 15 քարտ</div>
+                </div>
+                <div id="results-box-2" class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-4 text-center transition-transform">
+                    <div id="results-name-2" class="font-bold text-orange-800 text-sm sm:text-base truncate mb-1">2-րդ թիմ</div>
+                    <div id="results-score-2" class="text-4xl font-extrabold text-orange-700">0</div>
+                    <div id="results-count-2" class="text-xs font-semibold text-orange-600 mt-1">0 / 15 քարտ</div>
+                </div>
+            </div>
+
+            <!-- Breakdown of Guessed Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2.5 flex items-center justify-between">
+                        <span id="results-list-title-1">1-ին թիմ</span>
+                        <span>Գուշակված</span>
+                    </h3>
+                    <div id="results-list-1" class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto custom-scroll"></div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-orange-700 mb-2.5 flex items-center justify-between">
+                        <span id="results-list-title-2">2-րդ թիմ</span>
+                        <span>Գուշակված</span>
+                    </h3>
+                    <div id="results-list-2" class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto custom-scroll"></div>
+                </div>
+            </div>
+
+            <button
+                id="btn-play-again"
+                type="button"
+         
